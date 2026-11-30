@@ -1,7 +1,7 @@
 # Lama10 plugin
 
 Create images and videos with Lama10 in Codex, Claude Code, and Cursor.
-The hosted MCP endpoint is **https://mcp.lama10.ai/mcp**. Sign in with your
+The hosted MCP endpoint is **https://mcp.lama10.ai**. Sign in with your
 Lama10 account through each client's OAuth flow.
 
 All three clients share `skills/create-media/SKILL.md`.

@@ -1,6 +1,6 @@
 {
   "name": "lama10",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Create images and videos with Lama10.",
   "author": {
     "name": "Lama10",
@@ -17,7 +17,7 @@
   "mcpServers": {
     "lama10": {
       "type": "http",
-      "url": "https://mcp.lama10.ai/mcp"
+      "url": "https://mcp.lama10.ai"
     }
   }
 }
