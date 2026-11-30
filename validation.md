@@ -1,0 +1,41 @@
+# MFM-2207 validation
+
+Last updated: 2026-11-30. MCP connection: `lama10`, URL `https://mcp.lama10.ai`.
+
+## Verified in development
+
+- Claude Code's strict plugin and marketplace manifest validators pass. Its local
+  component inventory shows the shared `create-media` skill and `lama10` MCP server.
+- The portable manifests pass the official Agent Plugins 1.0 JSON schemas.
+- The existing Codex profile has successfully installed the plugin from its GitHub
+  marketplace. This is not evidence of a clean install or authenticated production MCP.
+- The sync exporter tests cover published content, reference files, updates,
+  renames, removals, idempotence, package versions, malformed catalogs, unsafe
+  paths, symlinks, and hand-written skill collisions.
+- An offline contract check passed the backend router's JSON response through
+  the exporter and the Agent Skill validator, including the bundled reference file.
+  This used a fixture and is not a production publication-to-GitHub test.
+
+## Production acceptance evidence still required
+
+| Client / behavior | Evidence needed | Current result |
+| --- | --- | --- |
+| Claude Code | Clean install, Starter production OAuth, connected MCP, listed workflow skills | Not run |
+| Cursor | Clean install, Starter production OAuth, connected MCP, listed workflow skills | Not run |
+| VS Code / Copilot | Clean install in Copilot harness, OAuth, connected MCP, listed workflow skills | Not run |
+| Codex | Clean install, Starter production OAuth, connected MCP, listed workflow skills | Not run |
+| Manus | Import a skill's GitHub folder URL, confirm it and its references under Skills | Not run |
+| Workflow sync | Publish in production, observe matching skill and references in a GitHub commit less than 24 hours later | Not run; backend export endpoint must be released first |
+
+The ticket's last account-access comment still says the production account is
+pending. MFM-2206 remains responsible for the first five published workflows.
+Use the README's installation steps in clean client profiles, record client
+versions and the test time, and attach screenshots of the connected MCP and
+visible skills. Record a read-only `get_balance` or model-list result without
+copying tokens or account identifiers into the evidence.
+
+HTTP checks from this development environment encountered Cloudflare HTTP 403,
+error 1010 (`browser_signature_banned`). Those checks do not prove that a normal
+client's OAuth flow succeeds or fails. The registered OpenAI MCP app linkage
+needed for its install-time connection UI has not been completed here; public
+directory submission belongs to MFM-2208.
