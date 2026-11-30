@@ -1,33 +1,42 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "lama10-local",
-  "version": "0.1.0",
-  "description": "Create images and videos through your local Lama10 MCP server.",
+  "name": "lama10",
+  "version": "0.2.0",
+  "description": "Create images and videos with Lama10.",
   "author": {
     "name": "Lama10",
     "url": "https://lama10.ai"
   },
   "homepage": "https://lama10.ai",
-  "keywords": ["lama10", "images", "video", "mcp", "local-development"],
+  "keywords": [
+    "lama10",
+    "images",
+    "video",
+    "mcp"
+  ],
   "extensions": {
     "com.openai": {
-      "requires_local_executor": true,
       "interface": {
-        "displayName": "Lama10 Local",
-        "shortDescription": "Create media with your local Lama10 server",
-        "longDescription": "Connect to Lama10 running on this computer to explore models, create images and videos, upload references, and browse your creations. Requires the local Lama10 server and OAuth sign-in.",
+        "displayName": "Lama10",
+        "shortDescription": "Create images and videos with Lama10",
+        "longDescription": "Connect to Lama10 to explore models, create images and videos, upload references, and browse your creations. Sign in with your Lama10 account through OAuth.",
         "developerName": "Lama10",
         "category": "Productivity",
-        "capabilities": ["Interactive", "Read", "Write"],
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
         "websiteURL": "https://lama10.ai",
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png",
         "defaultPrompt": [
-          "Show the image and video models available in my local Lama10.",
+          "Show the image and video models available in Lama10.",
           "Create an image with Lama10.",
           "Show my recent Lama10 creations."
         ]
       }
     }
-  }
+  },
+  "repository": "https://github.com/Lama10-ai/lama10-plugin"
 }

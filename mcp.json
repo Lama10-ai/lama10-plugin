@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "lama10-local": {
+    "lama10": {
       "type": "streamable-http",
-      "url": "http://localhost:3000/mcp"
+      "url": "https://mcp.lama10.ai/mcp"
     }
   }
 }

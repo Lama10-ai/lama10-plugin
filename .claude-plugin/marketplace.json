@@ -1,0 +1,14 @@
+{
+  "name": "lama10",
+  "owner": {
+    "name": "Lama10"
+  },
+  "plugins": [
+    {
+      "name": "lama10",
+      "source": "./",
+      "description": "Create images and videos with Lama10."
+    }
+  ],
+  "description": "Create images and videos with the Lama10 MCP plugin."
+}

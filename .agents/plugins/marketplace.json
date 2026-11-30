@@ -1,11 +1,11 @@
 {
-  "name": "lama10-development",
+  "name": "lama10",
   "interface": {
-    "displayName": "Lama10 Development"
+    "displayName": "Lama10"
   },
   "plugins": [
     {
-      "name": "lama10-local",
+      "name": "lama10",
       "source": {
         "source": "local",
         "path": "./"

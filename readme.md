@@ -1,37 +1,102 @@
-# Lama10 Local plugin
+# Lama10 plugin
 
-A local development plugin for the Lama10 MCP at `http://localhost:3000/mcp`.
-It bundles the MCP connection, a media creation skill, and the existing Lama10 logo.
-The portable `plugin.json` and `mcp.json` follow the
-[OpenAI plugin packaging guide](https://developers.openai.com/plugins/build/plugins).
+Create images and videos with Lama10 in Codex, Claude Code, and Cursor.
+The hosted MCP endpoint is **https://mcp.lama10.ai/mcp**. Sign in with your
+Lama10 account through each client's OAuth flow.
 
-## Run and connect
+All three clients share `skills/create-media/SKILL.md`.
 
-1. Run the Lama10 backend on port 3000 and web-v2 on port 3003. Set the backend's
-   `FRONTEND_URL` to `http://localhost:3003`. The backend and web-v2 run from the
-   main Lama10 repository; this repository contains only the plugin.
-2. Open the desktop Plugins Directory in this repository and select the
-   **Lama10 Development** marketplace. Restart the app if the new source is missing.
-3. Install **Lama10 Local**, then complete the Lama10 OAuth sign-in and consent flow.
-4. Start a new chat with the plugin and ask it to show your Lama10 balance or models.
+| Client | Package and connection | Installation catalog |
+| --- | --- | --- |
+| Codex | Portable `plugin.json` and `mcp.json` | `.agents/plugins/marketplace.json` |
+| Claude Code | `.claude-plugin/plugin.json`, with an HTTP MCP connection | `.claude-plugin/marketplace.json` |
+| Cursor | Portable `plugin.json` and `mcp.json` | Local plugin import |
 
-The repository marketplace is `.agents/plugins/marketplace.json`. On CLI versions
-with plugin installation commands, install from this repository with:
+Cursor supports the [Agent Plugins format](https://cursor.com/docs/reference/plugins),
+so it uses the same portable package as Codex. Claude Code discovers the shared
+`skills/` directory automatically and uses its own manifest's MCP transport format.
+No credentials are included in the repository.
+
+## Codex
+
+If you installed version 0.1.0, remove the earlier local plugin first with
+`codex plugin remove lama10-local@lama10-development`. Version 0.2.0 uses the
+production plugin identity `lama10@lama10`.
+
+Register the repository and install the plugin:
 
 ```sh
-codex plugin marketplace add .
-codex plugin add lama10-local@lama10-development
-codex mcp login lama10-local
+codex plugin marketplace add https://github.com/Lama10-ai/lama10-plugin
+codex plugin add lama10@lama10
+codex mcp login lama10
 ```
 
-The plugin requires execution on this computer because cloud hosts cannot reach
-its localhost. OAuth endpoints, dynamic client registration, and business scopes
-are discovered from the running server; credentials are supplied by sign-in,
-never bundled in the package. This local plugin is separate from the existing
-`lama10_local10` MCP connection and requires its own authorization.
+For development from a local checkout, use `codex plugin marketplace add .`
+instead of the GitHub URL. Restart the client or open a new chat after installation,
+then ask Lama10 to show your balance or available models.
 
-To refresh a local installation after changes, update the package version and
-reinstall or refresh it in the desktop app.
+See the [OpenAI packaging guide](https://developers.openai.com/plugins/build/plugins).
 
-This package is for local development. Public directory submission requires a
-reachable HTTPS deployment and a separate publishing step.
+## Claude Code
+
+Add the marketplace and install the plugin:
+
+```sh
+claude plugin marketplace add Lama10-ai/lama10-plugin
+claude plugin install lama10@lama10
+```
+
+For a local checkout, use `claude plugin marketplace add .` instead of the GitHub
+repository. Start a new Claude Code session, run `/mcp`, select the Lama10 server,
+and complete OAuth sign-in. The plugin registers the server; a separate
+`claude mcp add` command is unnecessary.
+
+Invoke the shared skill with `/lama10:create-media`, or ask Claude to use Lama10.
+To inspect the installed components, run `claude plugin details lama10`.
+
+See the [Claude manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference)
+and [marketplace guide](https://code.claude.com/docs/en/plugins/create-marketplace).
+
+## Cursor
+
+For a local installation in the editor, clone the repository into Cursor's
+local plugins directory:
+
+```sh
+git clone https://github.com/Lama10-ai/lama10-plugin ~/.cursor/plugins/local/lama10
+```
+
+Restart Cursor or run **Developer: Reload Window**. Open **Customize** and check
+that Lama10 provides the `create-media` skill and the `lama10` MCP server. Complete
+the server's OAuth sign-in there. Local plugin imports must be allowed by your
+organization's Cursor settings.
+
+From a checkout, you can also load the plugin for one Cursor CLI session:
+
+```sh
+cursor-agent --plugin-dir .
+```
+
+Ask Cursor to use Lama10, or invoke `/create-media` in chat.
+Use a directory containing the plugin files; Cursor skips symlinks whose targets
+are outside its local plugins directory.
+
+See [Cursor's local plugin instructions](https://cursor.com/docs/plugins#test-plugins-locally).
+
+## Validation and connection checks
+
+From a checkout, validate the Claude plugin and marketplace:
+
+```sh
+claude plugin validate .claude-plugin/plugin.json --strict
+claude plugin validate .claude-plugin/marketplace.json --strict
+```
+
+After installation and OAuth sign-in in each client, ask Lama10 to show your
+balance and models. These read-only calls check the authenticated connection.
+Invoke the shared skill and request a generation to verify the creation flow.
+Manifest validation alone does not establish that OAuth or generation works.
+
+Both MCP declarations must keep the same production URL. Codex and Cursor use
+`streamable-http`; the Claude manifest uses `http` for that transport.
+When publishing a change, keep the versions in both plugin manifests aligned.

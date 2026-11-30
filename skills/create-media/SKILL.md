@@ -7,12 +7,12 @@ description: Create images and videos, use styles or templates, upload reference
 
 Use the connected Lama10 MCP tools. The live server instructions and tool schemas
 define the available workflows, model settings, upload steps, and display behavior.
-Local deployments can expose a different catalog from production.
+Use the catalog returned by the active connection.
 
 Call `get_balance` once at the start of a new connection; its response includes
 current connection instructions. Refresh it after a server catalog update.
-If the connection is unavailable, explain that the local server must be running
-and the plugin connected through OAuth.
+If the connection is unavailable, report the connection error and direct the user
+to the client's MCP connection settings to complete OAuth sign-in.
 
 For a creation request, resolve the user's model and reference requirements from
 the live catalog. When workflow tools are exposed, load the matching published
