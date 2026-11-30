@@ -1,0 +1,20 @@
+{
+  "name": "lama10-development",
+  "interface": {
+    "displayName": "Lama10 Development"
+  },
+  "plugins": [
+    {
+      "name": "lama10-local",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
