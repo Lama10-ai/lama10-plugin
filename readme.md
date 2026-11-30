@@ -2,7 +2,7 @@
 
 Create images and videos with Lama10 in Codex, Claude Code, Cursor, and
 VS Code with GitHub Copilot. Individual skills can also be imported into Manus.
-The hosted MCP endpoint is **https://mcp.lama10.ai**. Sign in with your
+The hosted MCP endpoint is **https://mcp.lama10.ai/mcp**. Sign in with your
 Lama10 account through each client's OAuth flow.
 
 The clients share the `skills/` directory, which contains the hand-written
@@ -132,7 +132,7 @@ Once enabled, the **Published workflow skills** GitHub Actions workflow runs eve
 six hours and can be started with **Run workflow**. It reads the authenticated published snapshot
 at `https://api.lama10.ai/api/mcp/workflows/export`, exports one `SKILL.md` per
 workflow, bundles its files under `references/`, and commits changes to `main`.
-The content endpoint is separate from the MCP connection at `https://mcp.lama10.ai`.
+The content endpoint is separate from the MCP connection at `https://mcp.lama10.ai/mcp`.
 
 The snapshot contains published texts and publication metadata, excluding drafts,
 authors, account data, and credentials. Source failures stop the job instead of

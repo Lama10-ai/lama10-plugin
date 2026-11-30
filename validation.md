@@ -1,6 +1,6 @@
 # MFM-2207 validation
 
-Last updated: 2026-11-30. MCP connection: `lama10`, URL `https://mcp.lama10.ai`.
+Last updated: 2026-11-30. MCP connection: `lama10`, URL `https://mcp.lama10.ai/mcp`.
 
 ## Verified in development
 
@@ -51,9 +51,9 @@ Run them with the dedicated production reviewer account and attach a real demo
 recording before submitting. No reviewer credentials belong in the package.
 
 Helpdesk request #13 covers production DNS/TLS/routing for `mcp.lama10.ai` and
-the OpenAI well-known domain challenge. The backend checkout inspected during
-preparation still requires `/mcp` in `MCP_RESOURCE_URL`; align that contract and
-routing with the agreed public origin before production connection tests.
+the OpenAI well-known domain challenge. The public transport URL includes `/mcp`,
+as required by the existing backend. This supersedes the earlier origin-only
+configuration; no root-path transport alias is required.
 Domain verification, production OAuth/tool scans, reviewer account access and
 video evidence are still pending. This package must remain a draft until those
 requirements are complete.
@@ -63,3 +63,23 @@ missing-link blockers cleared, the `create-media` skill passed its checks, and
 all five positive and three negative review case forms were imported. The portal
 still requires reviewer credentials and a demo recording URL. Its metadata scan
 also shows nonblocking privacy-URL-accessibility and category findings.
+
+## MCP route correction — 0.3.2
+
+The requester confirmed that the transport URL must include `/mcp`. Production
+HTTP probes without credentials reproduced 404 on POST and GET to the origin
+root, while POST `/mcp` returned the MCP Bearer challenge (401) and GET `/mcp`
+returned 405. This verifies route reachability and authentication enforcement,
+not an authenticated tool scan. The advertised OAuth resource is currently
+`https://api.lama10.ai/mcp`; the issuer remains on the existing API domain.
+
+The well-known domain challenge is separate from the transport and remains at
+`https://mcp.lama10.ai/.well-known/openai-apps-challenge`, without an `/mcp`
+prefix. That challenge returned 404 at the time of the probe. Helpdesk #13 has
+been updated with the transport-path correction and these diagnostics.
+
+The portal rejected both reupload and global import of 0.3.2 with "MCP URL must
+match the existing app": the original `lama10` registration is tied to the
+origin-only URL. The existing portal draft therefore remains 0.3.1 until that
+registration can be replaced. The interface offers permanent plugin deletion;
+replacement under the same package name needs explicit approval for that step.

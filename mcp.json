@@ -3,7 +3,7 @@
   "mcpServers": {
     "lama10": {
       "type": "streamable-http",
-      "url": "https://mcp.lama10.ai"
+      "url": "https://mcp.lama10.ai/mcp"
     }
   }
 }
