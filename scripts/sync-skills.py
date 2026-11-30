@@ -4,16 +4,33 @@
 import argparse
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 import re
 import shutil
-from urllib.request import urlopen
+from urllib.error import HTTPError
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
 SOURCE_URL = "https://api.lama10.ai/api/mcp/workflows/export"
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 FILE_NAME = re.compile(r"[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*")
 INDEX = Path("skills/.published-workflows.json")
+
+
+class RejectRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise HTTPError(req.full_url, code, "Workflow export redirects are not allowed", headers, fp)
+
+
+def fetch_snapshot():
+    token = os.environ.get("LAMA10_WORKFLOW_EXPORT_TOKEN", "").strip()
+    if not token or any(character.isspace() for character in token):
+        raise ValueError("LAMA10_WORKFLOW_EXPORT_TOKEN must be configured for online export")
+    request = Request(SOURCE_URL, headers={"Authorization": f"Bearer {token}", "Accept": "application/json"})
+    # Never forward the export credential to a redirected host or insecure URL.
+    with build_opener(RejectRedirects()).open(request, timeout=30) as response:
+        return json.load(response)
 
 
 def checked_name(value):
@@ -135,8 +152,7 @@ def main():
     if args.snapshot:
         snapshot = json.loads(args.snapshot.read_text())
     else:
-        with urlopen(SOURCE_URL, timeout=30) as response:
-            snapshot = json.load(response)
+        snapshot = fetch_snapshot()
     changed = sync(Path(__file__).resolve().parents[1], snapshot)
     print(f"Published workflows: {len(snapshot['workflows'])}; {'updated skills and package version' if changed else 'already current'}")
 
