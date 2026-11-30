@@ -41,3 +41,25 @@ error 1010 (`browser_signature_banned`). Those checks do not prove that a normal
 client's OAuth flow succeeds or fails. The registered OpenAI MCP app linkage
 needed for its install-time connection UI has not been completed here; public
 directory submission belongs to MFM-2208.
+
+## Public-directory draft — 0.3.1
+
+The listing subtitle is within 30 characters and the package now declares the
+public support, privacy and terms URLs. The five positive and three negative
+review cases in `plugin.json` are proposed scenarios, not evidence of execution.
+Run them with the dedicated production reviewer account and attach a real demo
+recording before submitting. No reviewer credentials belong in the package.
+
+Helpdesk request #13 covers production DNS/TLS/routing for `mcp.lama10.ai` and
+the OpenAI well-known domain challenge. The backend checkout inspected during
+preparation still requires `/mcp` in `MCP_RESOURCE_URL`; align that contract and
+routing with the agreed public origin before production connection tests.
+Domain verification, production OAuth/tool scans, reviewer account access and
+video evidence are still pending. This package must remain a draft until those
+requirements are complete.
+
+The OpenAI portal accepted the 0.3.1 ZIP on 2026-11-30: the subtitle and three
+missing-link blockers cleared, the `create-media` skill passed its checks, and
+all five positive and three negative review case forms were imported. The portal
+still requires reviewer credentials and a demo recording URL. Its metadata scan
+also shows nonblocking privacy-URL-accessibility and category findings.

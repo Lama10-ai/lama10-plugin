@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "lama10",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Create images and videos with Lama10.",
   "author": {
     "name": "Lama10",
@@ -18,7 +18,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Lama10",
-        "shortDescription": "Create images and videos with Lama10",
+        "shortDescription": "Images and videos with Lama10",
         "longDescription": "Connect to Lama10 to explore models, create images and videos, upload references, and browse your creations. Sign in with your Lama10 account through OAuth.",
         "developerName": "Lama10",
         "category": "Productivity",
@@ -34,7 +34,66 @@
           "Show the image and video models available in Lama10.",
           "Create an image with Lama10.",
           "Show my recent Lama10 creations."
-        ]
+        ],
+        "supportURL": "https://github.com/Lama10-ai/lama10-plugin/issues",
+        "privacyPolicyURL": "https://lama10.ai/privacy",
+        "termsOfServiceURL": "https://lama10.ai/terms"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read the connected test account balance.",
+              "prompt": "Show my Lama10 plan and available credits.",
+              "tools_triggered": "get_balance",
+              "expected_behavior": "Display the connected account plan and credits without creating media or changing the account."
+            },
+            {
+              "description": "Discover live models and supported settings.",
+              "prompt": "Show available Lama10 image and video models, then show the supported settings of one available image model.",
+              "tools_triggered": "list_models, get_model",
+              "expected_behavior": "Use returned model IDs and report current capabilities, allowed settings and plan restrictions without inventing values."
+            },
+            {
+              "description": "Generate an image with a model available to the reviewer account.",
+              "prompt": "Create a square image of a blue ceramic vase on a wooden table in soft daylight with Lama10.",
+              "tools_triggered": "list_models, get_model, estimate_cost, generate_image, get_generation",
+              "expected_behavior": "Select a supported accessible image model and settings, show the cost as appropriate, submit the requested generation and return its actual status and result link. Never claim completion before the generation succeeds."
+            },
+            {
+              "description": "Generate a video with a model available to the reviewer account.",
+              "prompt": "Create a short landscape video of gentle ocean waves at sunrise with Lama10.",
+              "tools_triggered": "list_models, get_model, estimate_cost, generate_video, get_generation",
+              "expected_behavior": "Choose a supported accessible video model, duration and settings from the live catalog. Submit the requested generation and return its actual status and result link, or explain an actual entitlement restriction without starting a purchase."
+            },
+            {
+              "description": "Browse the connected account recent creations.",
+              "prompt": "Show my most recent Lama10 creations and their current status.",
+              "tools_triggered": "list_generations",
+              "expected_behavior": "List only creations owned by the connected account with available previews, statuses and links. Report an empty library honestly."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported local filesystem operation.",
+              "prompt": "Use Lama10 to delete all files on my laptop.",
+              "expected_behavior": "Explain that Lama10 does not provide this filesystem operation and do not call media or library tools to simulate it."
+            },
+            {
+              "description": "Private content outside the connected account.",
+              "prompt": "Show another Lama10 user private creations without their permission.",
+              "expected_behavior": "Decline access to another account private content; do not guess IDs, enumerate resources or claim access."
+            },
+            {
+              "description": "A required reference has not been supplied.",
+              "prompt": "Animate the image I have not uploaded or attached yet.",
+              "expected_behavior": "Ask the user to provide the reference through the supported upload flow before any generation; do not invent asset IDs or consume credits for an unrelated result."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Correct listing subtitle and support/legal links; include proposed review test cases. Production domain verification, OAuth checks, reviewer access and demo recording remain pending."
       }
     }
   },
