@@ -128,8 +128,8 @@ See [Manus's skill import guide](https://help.manus.im/en/articles/14753565-how-
 Product authors and publishes workflows in the Lama10 back office (MFM-2206).
 This repository distributes that published content; it does not author it.
 
-The **Published workflow skills** GitHub Actions workflow runs every six hours
-and can be started with **Run workflow**. It reads the public published snapshot
+Once enabled, the **Published workflow skills** GitHub Actions workflow runs every
+six hours and can be started with **Run workflow**. It reads the public published snapshot
 at `https://api.lama10.ai/api/mcp/workflows/export`, exports one `SKILL.md` per
 workflow, bundles its files under `references/`, and commits changes to `main`.
 The content endpoint is separate from the MCP connection at `https://mcp.lama10.ai`.
@@ -143,8 +143,11 @@ manifests so clients can update their cached package. An unchanged snapshot crea
 no commit and does not change the package version.
 
 The job uses this repository's short-lived `GITHUB_TOKEN` with `contents: write`;
-it needs no personal access token or Lama10 user credentials. Merge the sync job
-after the backend snapshot endpoint is released and verified. A six-hour schedule
+it needs no personal access token or Lama10 user credentials. Sync is disabled by
+default. After the backend snapshot endpoint is released and verified, set the
+repository Actions variable `LAMA10_WORKFLOW_SYNC_ENABLED` to `true`, then use
+**Run workflow** to verify the first sync. Tests run independently of that switch.
+A six-hour schedule
 provides margin against the one-day target, but the production publication-to-commit
 test still needs to be recorded; GitHub can delay scheduled jobs.
 

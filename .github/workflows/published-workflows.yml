@@ -27,7 +27,7 @@ jobs:
       - run: python3 tests/sync-skills-test.py
 
   sync:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    if: vars.LAMA10_WORKFLOW_SYNC_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 5

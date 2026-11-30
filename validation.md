@@ -25,7 +25,7 @@ Last updated: 2026-11-30. MCP connection: `lama10`, URL `https://mcp.lama10.ai`.
 | VS Code / Copilot | Clean install in Copilot harness, OAuth, connected MCP, listed workflow skills | Not run |
 | Codex | Clean install, Starter production OAuth, connected MCP, listed workflow skills | Not run |
 | Manus | Import a skill's GitHub folder URL, confirm it and its references under Skills | Not run |
-| Workflow sync | Publish in production, observe matching skill and references in a GitHub commit less than 24 hours later | Not run; backend export endpoint must be released first |
+| Workflow sync | Publish in production, observe matching skill and references in a GitHub commit less than 24 hours later | Not run; backend export endpoint must be released first, then enable `LAMA10_WORKFLOW_SYNC_ENABLED` |
 
 The ticket's last account-access comment still says the production account is
 pending. MFM-2206 remains responsible for the first five published workflows.
