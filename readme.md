@@ -1,16 +1,20 @@
 # Lama10 plugin
 
-Create images and videos with Lama10 in Codex, Claude Code, and Cursor.
+Create images and videos with Lama10 in Codex, Claude Code, Cursor, and
+VS Code with GitHub Copilot. Individual skills can also be imported into Manus.
 The hosted MCP endpoint is **https://mcp.lama10.ai**. Sign in with your
 Lama10 account through each client's OAuth flow.
 
-All three clients share `skills/create-media/SKILL.md`.
+The clients share the `skills/` directory, which contains the hand-written
+`create-media` guide. The sync job adds published workflows to that same directory.
 
 | Client | Package and connection | Installation catalog |
 | --- | --- | --- |
 | Codex | Portable `plugin.json` and `mcp.json` | `.agents/plugins/marketplace.json` |
 | Claude Code | `.claude-plugin/plugin.json`, with an HTTP MCP connection | `.claude-plugin/marketplace.json` |
 | Cursor | Portable `plugin.json` and `mcp.json` | Local plugin import |
+| VS Code / GitHub Copilot | Portable `plugin.json` and `mcp.json` | Install from repository URL |
+| Manus | One folder containing `SKILL.md` and its references | Import the skill's GitHub folder URL |
 
 Cursor supports the [Agent Plugins format](https://cursor.com/docs/reference/plugins),
 so it uses the same portable package as Codex. Claude Code discovers the shared
@@ -83,6 +87,81 @@ are outside its local plugins directory.
 
 See [Cursor's local plugin instructions](https://cursor.com/docs/plugins#test-plugins-locally).
 
+## VS Code with GitHub Copilot
+
+1. Sign in to GitHub Copilot in VS Code and select the **Copilot** harness.
+2. Open the Command Palette and run **Chat: Install Plugin from Source**.
+3. Enter `https://github.com/Lama10-ai/lama10-plugin` and choose the intended
+   user or workspace scope. Review the source before accepting the trust prompt.
+4. Open **Chat: Open Customizations**, select **Plugins**, and confirm that
+   `lama10` is enabled. Open its details to inspect the included skills.
+5. Open the MCP server controls for `lama10`, start the server, and complete the
+   Lama10 OAuth sign-in. Start a fresh Copilot session and check the `/` skill menu.
+6. Ask Lama10 to show your balance and available models to verify the connection.
+
+If the plugin commands are unavailable, check that `chat.plugins.enabled` is
+enabled and the selected harness supports plugins. These are agent plugins,
+not Visual Studio Marketplace extensions.
+
+See [VS Code's plugin installation guide](https://code.visualstudio.com/docs/agent-customization/agent-plugins).
+
+## Manus
+
+1. Open **Skills** in Manus, select **+ Add**, then **Import from GitHub**.
+2. Paste the URL of one skill folder, for example:
+   `https://github.com/Lama10-ai/lama10-plugin/tree/main/skills/create-media`.
+   For a published workflow, use its folder under `skills/` instead.
+3. Complete the import and confirm that the skill appears under **Skills**.
+   Open it to check that its reference files were included, then select it from
+   the `/` menu in a new conversation.
+
+Importing a skill imports its instructions and bundled references; it does not
+install the plugin's MCP connection. Connect Lama10 separately in Manus when
+using a skill that calls Lama10 tools. If your Manus version accepts only a
+repository root URL, package that folder as a ZIP and use **Upload a skill**;
+record that separately from the ticket's GitHub folder import acceptance test.
+
+See [Manus's skill import guide](https://help.manus.im/en/articles/14753565-how-to-share-and-use-skills-in-manus).
+
+## Published workflows and automatic sync
+
+Product authors and publishes workflows in the Lama10 back office (MFM-2206).
+This repository distributes that published content; it does not author it.
+
+Once enabled, the **Published workflow skills** GitHub Actions workflow runs every
+six hours and can be started with **Run workflow**. It reads the public published snapshot
+at `https://api.lama10.ai/api/mcp/workflows/export`, exports one `SKILL.md` per
+workflow, bundles its files under `references/`, and commits changes to `main`.
+The content endpoint is separate from the MCP connection at `https://mcp.lama10.ai`.
+
+The snapshot contains published texts and publication metadata, excluding drafts,
+authors, account data, and credentials. Source failures stop the job instead of
+turning a failure into an empty catalog. Only skills recorded in
+`skills/.published-workflows.json` are replaced or removed; hand-written skill
+collisions stop the sync. Changed content bumps the patch version in both plugin
+manifests so clients can update their cached package. An unchanged snapshot creates
+no commit and does not change the package version.
+
+The job uses this repository's short-lived `GITHUB_TOKEN` with `contents: write`;
+it needs no personal access token or Lama10 user credentials. Sync is disabled by
+default. After the backend snapshot endpoint is released and verified, set the
+repository Actions variable `LAMA10_WORKFLOW_SYNC_ENABLED` to `true`, then use
+**Run workflow** to verify the first sync. Tests run independently of that switch.
+A six-hour schedule
+provides margin against the one-day target, but the production publication-to-commit
+test still needs to be recorded; GitHub can delay scheduled jobs.
+
+For an offline conversion check, use a complete export snapshot:
+
+```sh
+python3 tests/sync-skills-test.py
+python3 scripts/sync-skills.py --snapshot /path/to/published-workflows.json
+```
+
+Publication timestamps and versions are recorded in the generated index. To
+verify the one-day requirement, compare a back-office publication's timestamp
+with the corresponding GitHub sync commit and attach the successful Actions run.
+
 ## Validation and connection checks
 
 From a checkout, validate the Claude plugin and marketplace:
@@ -100,3 +179,7 @@ Manifest validation alone does not establish that OAuth or generation works.
 Both MCP declarations must keep the same production URL. Codex and Cursor use
 `streamable-http`; the Claude manifest uses `http` for that transport.
 When publishing a change, keep the versions in both plugin manifests aligned.
+
+See [validation.md](validation.md) for the evidence collected and the remaining
+production checks. Installing a package or passing a manifest validator alone
+does not satisfy the clean-install and OAuth acceptance criteria.
