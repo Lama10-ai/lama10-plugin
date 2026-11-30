@@ -11,7 +11,9 @@ Last updated: 2026-11-30. MCP connection: `lama10`, URL `https://mcp.lama10.ai`.
   marketplace. This is not evidence of a clean install or authenticated production MCP.
 - The sync exporter tests cover published content, reference files, updates,
   renames, removals, idempotence, package versions, malformed catalogs, unsafe
-  paths, symlinks, and hand-written skill collisions.
+  paths, symlinks, hand-written skill collisions, missing credentials, authenticated
+  requests and rejected redirects. Backend tests check 401 without credentials,
+  503 when the export secret is unset, and successful authorized export, all uncached.
 - An offline contract check passed the backend router's JSON response through
   the exporter and the Agent Skill validator, including the bundled reference file.
   This used a fixture and is not a production publication-to-GitHub test.
@@ -25,7 +27,7 @@ Last updated: 2026-11-30. MCP connection: `lama10`, URL `https://mcp.lama10.ai`.
 | VS Code / Copilot | Clean install in Copilot harness, OAuth, connected MCP, listed workflow skills | Not run |
 | Codex | Clean install, Starter production OAuth, connected MCP, listed workflow skills | Not run |
 | Manus | Import a skill's GitHub folder URL, confirm it and its references under Skills | Not run |
-| Workflow sync | Publish in production, observe matching skill and references in a GitHub commit less than 24 hours later | Not run; backend export endpoint must be released first, then enable `LAMA10_WORKFLOW_SYNC_ENABLED` |
+| Workflow sync | Publish in production, observe matching skill and references in a GitHub commit less than 24 hours later | Not run; release the protected backend endpoint and configure matching backend/Actions export secrets before enabling `LAMA10_WORKFLOW_SYNC_ENABLED` |
 
 The ticket's last account-access comment still says the production account is
 pending. MFM-2206 remains responsible for the first five published workflows.

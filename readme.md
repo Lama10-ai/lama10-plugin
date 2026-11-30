@@ -129,7 +129,7 @@ Product authors and publishes workflows in the Lama10 back office (MFM-2206).
 This repository distributes that published content; it does not author it.
 
 Once enabled, the **Published workflow skills** GitHub Actions workflow runs every
-six hours and can be started with **Run workflow**. It reads the public published snapshot
+six hours and can be started with **Run workflow**. It reads the authenticated published snapshot
 at `https://api.lama10.ai/api/mcp/workflows/export`, exports one `SKILL.md` per
 workflow, bundles its files under `references/`, and commits changes to `main`.
 The content endpoint is separate from the MCP connection at `https://mcp.lama10.ai`.
@@ -142,11 +142,25 @@ collisions stop the sync. Changed content bumps the patch version in both plugin
 manifests so clients can update their cached package. An unchanged snapshot creates
 no commit and does not change the package version.
 
-The job uses this repository's short-lived `GITHUB_TOKEN` with `contents: write`;
-it needs no personal access token or Lama10 user credentials. Sync is disabled by
-default. After the backend snapshot endpoint is released and verified, set the
-repository Actions variable `LAMA10_WORKFLOW_SYNC_ENABLED` to `true`, then use
-**Run workflow** to verify the first sync. Tests run independently of that switch.
+The job uses this repository's short-lived `GITHUB_TOKEN` with `contents: write`
+to commit generated skills. Reading the snapshot requires a separate, read-only
+export credential. Configure the same randomly generated secret (at least 32 bytes)
+in the backend as `MCP_WORKFLOW_EXPORT_TOKEN` and in this repository's Actions
+secrets as `LAMA10_WORKFLOW_EXPORT_TOKEN`. Never commit it or put it in the URL;
+rotate both copies together. The job sends it in an HTTPS Authorization header,
+rejects redirects, and stops if the secret is missing. It needs no personal access
+token or Lama10 user credentials. The secret is passed only to the sync step on
+the default branch, never to pull-request tests.
+
+The exporter treats workflow content and attachments as data; it never executes
+them. Published skills are instructions for agents, so back-office admin access
+and GitHub write access remain trusted publishing permissions. The export token
+cannot create or publish workflows. Final skills remain public in this repository.
+
+Sync is disabled by default. After the protected backend endpoint is released,
+both secrets are configured and the connection is verified, set the repository
+Actions variable `LAMA10_WORKFLOW_SYNC_ENABLED` to `true`, then use **Run workflow**
+to verify the first sync. Tests run independently of that switch.
 A six-hour schedule
 provides margin against the one-day target, but the production publication-to-commit
 test still needs to be recorded; GitHub can delay scheduled jobs.
