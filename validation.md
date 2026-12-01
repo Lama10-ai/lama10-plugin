@@ -123,3 +123,19 @@ had been supplied. Declare `auth.client.mode: dcr` explicitly so OpenAI uses
 the production discovery document's registration endpoint. Lama10 supports
 unauthenticated dynamic client registration; no client secret belongs in the
 package. Keep the explicit canonical OAuth resource from 0.3.3.
+
+## Registered public OpenAI client — 0.3.5
+
+After the corrected backend deployment, both public hosts advertise
+`https://mcp.lama10.ai/mcp`. A public OAuth client was registered for OpenAI's
+`https://chatgpt.com/connector_platform_oauth_redirect` callback, with token
+endpoint authentication method `none`. The registration response links it only
+to the canonical MCP resource. Its client ID is public metadata, not a secret;
+PKCE and the registered redirect URI protect the authorization-code flow.
+
+An anonymous authorization request with this client reaches the Lama10 login
+page, while the previous cached client returns `invalid_target`. This does not
+prove a completed OAuth exchange or an authenticated tool scan. Declare the
+verified public client explicitly for OpenAI to avoid reusing that stale DCR
+client. Reviewer credentials and registration response files remain outside the
+repository and release ZIP.

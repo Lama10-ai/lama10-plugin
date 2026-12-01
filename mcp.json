@@ -9,7 +9,9 @@
           "auth": {
             "type": "oauth",
             "client": {
-              "mode": "dcr"
+              "mode": "provided",
+              "clientId": "aOzTdjvypiJpqMrRnYwPltWhthXdWOTC",
+              "tokenEndpointAuthMethod": "none"
             },
             "resource": "https://mcp.lama10.ai/mcp"
           }
