@@ -78,8 +78,16 @@ The well-known domain challenge is separate from the transport and remains at
 prefix. That challenge returned 404 at the time of the probe. Helpdesk #13 has
 been updated with the transport-path correction and these diagnostics.
 
-The portal rejected both reupload and global import of 0.3.2 with "MCP URL must
-match the existing app": the original `lama10` registration is tied to the
-origin-only URL. The existing portal draft therefore remains 0.3.1 until that
-registration can be replaced. The interface offers permanent plugin deletion;
-replacement under the same package name needs explicit approval for that step.
+The portal initially rejected both reupload and global import of 0.3.2 with
+"MCP URL must match the existing app". After explicit requester approval, the
+old origin-only registration was deleted and a new 0.3.2 draft was accepted:
+`plugin_asdk_app_6b0e5f208a648191b55827570377cb2a`. Its `/mcp` connection is
+authorized and OpenAI discovered 19 production tools. The completed scan reports
+two nonblocking annotation findings on `generate_image` and `generate_video`.
+
+Domain verification still needs the application endpoint from
+https://github.com/socialmendia-ai/mainframe/pull/5045 and runtime configuration.
+Helpdesk #13 confirms that production DNS/TLS and ingress forwarding are ready.
+The public challenge value shown by OpenAI stayed the same after recreation.
+Reviewer access, actual execution of the review cases and the demo recording
+remain separate outstanding acceptance requirements.
