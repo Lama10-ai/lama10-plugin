@@ -8,6 +8,9 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
             "resource": "https://mcp.lama10.ai/mcp"
           }
         }

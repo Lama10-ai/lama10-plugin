@@ -115,3 +115,11 @@ then reconnect and verify the new authorization link and authenticated tool
 scan. A corrected package alone is not evidence that the scan or review cases
 passed. Do not copy authorization links, tokens or reviewer credentials into
 this repository.
+
+## Automatic OAuth registration — 0.3.4
+
+The recreated OpenAI draft prompted for an OAuth client secret before a client
+had been supplied. Declare `auth.client.mode: dcr` explicitly so OpenAI uses
+the production discovery document's registration endpoint. Lama10 supports
+unauthenticated dynamic client registration; no client secret belongs in the
+package. Keep the explicit canonical OAuth resource from 0.3.3.
