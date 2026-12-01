@@ -1,6 +1,6 @@
 # MFM-2207 validation
 
-Last updated: 2026-11-30. MCP connection: `lama10`, URL `https://mcp.lama10.ai/mcp`.
+Last updated: 2026-12-01. MCP connection: `lama10`, URL `https://mcp.lama10.ai/mcp`.
 
 ## Verified in development
 
@@ -91,3 +91,27 @@ Helpdesk #13 confirms that production DNS/TLS and ingress forwarding are ready.
 The public challenge value shown by OpenAI stayed the same after recreation.
 Reviewer access, actual execution of the review cases and the demo recording
 remain separate outstanding acceptance requirements.
+
+## OAuth resource correction — 0.3.3
+
+Production now advertises `resource: https://mcp.lama10.ai/mcp` from both
+protected-resource discovery aliases. Its authorization server remains
+`https://api.lama10.ai/api/auth`, and its public JWKS endpoint responds with 200.
+The OpenAI portal confirms that domain verification is complete.
+
+The existing OpenAI draft still generated an authorization link with
+`resource=https://api.lama10.ai/mcp` during reconnection, followed by a failed
+authenticated tool scan. Version 0.3.3 explicitly sets
+`mcpServers.lama10.extensions.com.openai.auth.resource` to the canonical MCP URL,
+using OpenAI's documented OAuth resource override. The transport URL, OAuth
+issuer and tool permissions retain their existing values.
+
+All 15 workflow-sync tests and the manifest URL/version assertions pass.
+Claude's local plugin validator passes with its existing directory advisory
+about the Claude manifest's missing privacy-policy URL.
+
+Upload this package to the existing draft, inspect the saved OAuth resource,
+then reconnect and verify the new authorization link and authenticated tool
+scan. A corrected package alone is not evidence that the scan or review cases
+passed. Do not copy authorization links, tokens or reviewer credentials into
+this repository.

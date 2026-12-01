@@ -3,7 +3,15 @@
   "mcpServers": {
     "lama10": {
       "type": "streamable-http",
-      "url": "https://mcp.lama10.ai/mcp"
+      "url": "https://mcp.lama10.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "resource": "https://mcp.lama10.ai/mcp"
+          }
+        }
+      }
     }
   }
 }
