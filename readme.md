@@ -12,13 +12,12 @@ The clients share the `skills/` directory, which contains the hand-written
 | --- | --- | --- |
 | Codex | Portable `plugin.json` and `mcp.json` | `.agents/plugins/marketplace.json` |
 | Claude Code | `.claude-plugin/plugin.json`, with an HTTP MCP connection | `.claude-plugin/marketplace.json` |
-| Cursor | Portable `plugin.json` and `mcp.json` | Local plugin import |
+| Cursor | `.cursor-plugin/plugin.json`, with an HTTP MCP connection | Local plugin import |
 | VS Code / GitHub Copilot | Portable `plugin.json` and `mcp.json` | Install from repository URL |
 | Manus | One folder containing `SKILL.md` and its references | Import the skill's GitHub folder URL |
 
-Cursor supports the [Agent Plugins format](https://cursor.com/docs/reference/plugins),
-so it uses the same portable package as Codex. Claude Code discovers the shared
-`skills/` directory automatically and uses its own manifest's MCP transport format.
+Cursor and Claude Code use their own manifests for the MCP connection and
+discover the shared `skills/` directory automatically.
 No credentials are included in the repository.
 
 ## Codex

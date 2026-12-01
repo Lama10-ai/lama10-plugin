@@ -1,0 +1,18 @@
+{
+  "name": "lama10",
+  "displayName": "Lama10",
+  "description": "Generate images and videos with Lama10 using natural-language prompts.",
+  "author": {
+    "name": "Lama10"
+  },
+  "homepage": "https://lama10.ai",
+  "repository": "https://github.com/Lama10-ai/lama10-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": ["lama10", "images", "video", "mcp"],
+  "mcpServers": {
+    "lama10": {
+      "url": "https://mcp.lama10.ai/mcp"
+    }
+  }
+}
