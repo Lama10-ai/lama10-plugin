@@ -1,5 +1,7 @@
 # Lama10 plugin
 
+![Lama10 logo](assets/logo.png)
+
 Create images and videos with Lama10 in Codex, Claude Code, Cursor, and
 VS Code with GitHub Copilot. Individual skills can also be imported into Manus.
 The hosted MCP endpoint is **https://mcp.lama10.ai/mcp**. Sign in with your
