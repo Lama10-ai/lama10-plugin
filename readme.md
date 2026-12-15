@@ -17,7 +17,7 @@ The clients share the `skills/` directory, which contains the hand-written
 | Cursor | `.cursor-plugin/plugin.json`, with an HTTP MCP connection | Local plugin import |
 | VS Code / GitHub Copilot | Portable `plugin.json` and `mcp.json` | Install from repository URL |
 | Gemini CLI | `gemini-extension.json` and `GEMINI.md` | Gemini CLI extensions gallery (repository topic `gemini-cli-extension`) |
-| Antigravity | `antigravity/plugin.json` and `antigravity/mcp_config.json` (its own folder; `skills/` is linked) | Install from the folder URL; Antigravity Marketplace after partner review |
+| Antigravity | `antigravity/plugin.json` and `antigravity/mcp_config.json` (its own folder with a copy of `skills/`) | Install from the folder URL; Antigravity Marketplace after partner review |
 | Manus | One folder containing `SKILL.md` and its references | Import the skill's GitHub folder URL |
 
 Cursor and Claude Code use their own manifests for the MCP connection and
@@ -136,8 +136,9 @@ agy plugin install https://github.com/Lama10-ai/lama10-plugin/tree/main/antigrav
 Run `agy plugin list` to check that `lama10` and its skills are installed, then
 complete the Lama10 OAuth sign-in when the MCP server first connects. The plugin
 lives in `antigravity/` so the other clients' files at the root (`GEMINI.md`,
-`mcp.json`, the portable `plugin.json`) stay out of it; `antigravity/skills` links
-to the shared `skills/` directory. Validate a checkout with
+`mcp.json`, the portable `plugin.json`) stay out of it. Its installer refuses links
+outside the plugin folder, so `antigravity/skills` is a real copy of `skills/`: the
+sync job refreshes it, and a test fails when the two differ. Validate a checkout with
 `agy plugin validate --strict ./antigravity` before publishing. Listing in the
 Antigravity Marketplace goes through Google's partner review.
 See [Antigravity: Build plugins](https://antigravity.google/docs/build-plugins/).

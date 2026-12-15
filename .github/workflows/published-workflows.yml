@@ -43,7 +43,7 @@ jobs:
           LAMA10_WORKFLOW_EXPORT_TOKEN: ${{ secrets.LAMA10_WORKFLOW_EXPORT_TOKEN }}
       - name: Commit changed skills and package versions
         run: |
-          git add -- skills plugin.json .claude-plugin/plugin.json
+          git add -- skills antigravity plugin.json .claude-plugin/plugin.json gemini-extension.json
           if git diff --cached --quiet; then
             exit 0
           fi

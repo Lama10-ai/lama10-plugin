@@ -115,6 +115,22 @@ def next_manifests(root):
     return {path: json.dumps(manifest, indent=2) + "\n" for path, manifest in zip(paths, manifests)}
 
 
+# The Antigravity installer refuses links outside its plugin folder, so it ships a real copy of skills/.
+ANTIGRAVITY_SKILLS = Path("antigravity/skills")
+
+
+def mirror_antigravity_skills(root):
+    """Replaces antigravity/skills with an exact copy of skills/ when the Antigravity plugin exists."""
+    target = root / ANTIGRAVITY_SKILLS
+    if not (root / "antigravity").is_dir():
+        return
+    if target.is_symlink() or (root / "skills").is_symlink():
+        raise ValueError("Refusing a symlinked Antigravity skills directory")
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(root / "skills", target, ignore=shutil.ignore_patterns(INDEX.name))
+
+
 def sync(root, snapshot):
     output, names = render_snapshot(snapshot)
     if (root / "skills").is_symlink() or (root / INDEX).is_symlink():
@@ -147,6 +163,7 @@ def sync(root, snapshot):
         path = root / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content)
+    mirror_antigravity_skills(root)
     return True
 
 
@@ -158,7 +175,11 @@ def main():
         snapshot = json.loads(args.snapshot.read_text())
     else:
         snapshot = fetch_snapshot()
-    changed = sync(Path(__file__).resolve().parents[1], snapshot)
+    root = Path(__file__).resolve().parents[1]
+    changed = sync(root, snapshot)
+    if not changed:
+        # Keeps the Antigravity copy current after hand edits to skills/ as well.
+        mirror_antigravity_skills(root)
     print(f"Published workflows: {len(snapshot['workflows'])}; {'updated skills and package version' if changed else 'already current'}")
 
 

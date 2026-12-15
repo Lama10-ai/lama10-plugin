@@ -121,6 +121,24 @@ class SyncSkillsTest(unittest.TestCase):
         for relative in ("plugin.json", ".claude-plugin/plugin.json", "gemini-extension.json", "antigravity/plugin.json"):
             self.assertEqual(json.loads((self.root / relative).read_text())["version"], "0.3.1")
 
+    def test_antigravity_gets_a_real_copy_of_the_skills(self):
+        (self.root / "antigravity").mkdir()
+        self.assertTrue(exporter.sync(self.root, self.snapshot()))
+        copy_root = self.root / "antigravity/skills"
+        self.assertFalse(copy_root.is_symlink())
+        self.assertEqual((copy_root / "image-style/SKILL.md").read_text(), (self.root / "skills/image-style/SKILL.md").read_text())
+        self.assertEqual((copy_root / "create-media/SKILL.md").read_text(), "Hand-written media guidance")
+        self.assertFalse((copy_root / exporter.INDEX.name).exists())
+
+    def test_repository_antigravity_skills_match_the_shared_skills(self):
+        repo = Path(__file__).parents[1]
+        def tree(base):
+            return {str(path.relative_to(base)): path.read_bytes() for path in base.rglob("*")
+                    if path.is_file() and path.name != exporter.INDEX.name}
+        self.assertFalse((repo / "antigravity/skills").is_symlink())
+        self.assertEqual(tree(repo / "antigravity/skills"), tree(repo / "skills"),
+                         "antigravity/skills is out of date: run python3 scripts/sync-skills.py --snapshot or copy skills/")
+
     def test_mismatched_optional_manifest_version_stops_the_sync(self):
         (self.root / "gemini-extension.json").write_text(json.dumps({"name": "lama10", "version": "0.2.9"}))
         with self.assertRaisesRegex(ValueError, "matching release versions"):
