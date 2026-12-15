@@ -112,6 +112,20 @@ class SyncSkillsTest(unittest.TestCase):
         versions = [json.loads((self.root / relative).read_text())["version"] for relative in ("plugin.json", ".claude-plugin/plugin.json")]
         self.assertEqual(versions, ["0.3.1", "0.3.1"])
 
+    def test_gemini_and_antigravity_versions_follow_the_plugin_version(self):
+        for relative in ("gemini-extension.json", ".antigravity-plugin/plugin.json"):
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({"name": "lama10", "version": "0.3.0"}))
+        self.assertTrue(exporter.sync(self.root, self.snapshot()))
+        for relative in ("plugin.json", ".claude-plugin/plugin.json", "gemini-extension.json", ".antigravity-plugin/plugin.json"):
+            self.assertEqual(json.loads((self.root / relative).read_text())["version"], "0.3.1")
+
+    def test_mismatched_optional_manifest_version_stops_the_sync(self):
+        (self.root / "gemini-extension.json").write_text(json.dumps({"name": "lama10", "version": "0.2.9"}))
+        with self.assertRaisesRegex(ValueError, "matching release versions"):
+            exporter.sync(self.root, self.snapshot())
+
     def test_invalid_ownership_index_does_not_remove_any_skills(self):
         exporter.sync(self.root, self.snapshot())
         (self.root / exporter.INDEX).write_text('{"schema_version": 2, "workflows": []}')

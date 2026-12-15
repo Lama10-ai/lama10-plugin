@@ -1,0 +1,11 @@
+{
+  "name": "lama10",
+  "version": "0.3.5",
+  "description": "Create images and videos with Lama10.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "lama10": {
+      "httpUrl": "https://mcp.lama10.ai/mcp"
+    }
+  }
+}
