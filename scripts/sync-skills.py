@@ -99,7 +99,7 @@ def render_snapshot(snapshot):
 
 
 # Gemini CLI and Antigravity manifests carry the same release version when present.
-OPTIONAL_MANIFESTS = (Path("gemini-extension.json"), Path(".antigravity-plugin/plugin.json"))
+OPTIONAL_MANIFESTS = (Path("gemini-extension.json"), Path("antigravity/plugin.json"))
 
 
 def next_manifests(root):

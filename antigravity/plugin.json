@@ -4,7 +4,7 @@
   "displayName": "Lama10",
   "version": "0.3.5",
   "description": "Create AI images and videos with Lama10 from your agent: explore models, apply styles and templates, use your own references and browse your creations.",
-  "logo": "assets/logo-512.png",
+  "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Show the image and video models available in Lama10.",
     "Create a square image of a blue ceramic vase on a wooden table with Lama10.",

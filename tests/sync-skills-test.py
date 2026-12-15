@@ -113,12 +113,12 @@ class SyncSkillsTest(unittest.TestCase):
         self.assertEqual(versions, ["0.3.1", "0.3.1"])
 
     def test_gemini_and_antigravity_versions_follow_the_plugin_version(self):
-        for relative in ("gemini-extension.json", ".antigravity-plugin/plugin.json"):
+        for relative in ("gemini-extension.json", "antigravity/plugin.json"):
             path = self.root / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps({"name": "lama10", "version": "0.3.0"}))
         self.assertTrue(exporter.sync(self.root, self.snapshot()))
-        for relative in ("plugin.json", ".claude-plugin/plugin.json", "gemini-extension.json", ".antigravity-plugin/plugin.json"):
+        for relative in ("plugin.json", ".claude-plugin/plugin.json", "gemini-extension.json", "antigravity/plugin.json"):
             self.assertEqual(json.loads((self.root / relative).read_text())["version"], "0.3.1")
 
     def test_mismatched_optional_manifest_version_stops_the_sync(self):

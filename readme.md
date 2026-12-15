@@ -17,7 +17,7 @@ The clients share the `skills/` directory, which contains the hand-written
 | Cursor | `.cursor-plugin/plugin.json`, with an HTTP MCP connection | Local plugin import |
 | VS Code / GitHub Copilot | Portable `plugin.json` and `mcp.json` | Install from repository URL |
 | Gemini CLI | `gemini-extension.json` and `GEMINI.md` | Gemini CLI extensions gallery (repository topic `gemini-cli-extension`) |
-| Antigravity | `.antigravity-plugin/plugin.json` and `mcp_config.json` | Install from repository URL; Antigravity Marketplace after partner review |
+| Antigravity | `antigravity/plugin.json` and `antigravity/mcp_config.json` (its own folder; `skills/` is linked) | Install from the folder URL; Antigravity Marketplace after partner review |
 | Manus | One folder containing `SKILL.md` and its references | Import the skill's GitHub folder URL |
 
 Cursor and Claude Code use their own manifests for the MCP connection and
@@ -130,12 +130,15 @@ tagged release. See [Gemini CLI extensions](https://geminicli.com/docs/extension
 Install the plugin from the repository and sign in:
 
 ```sh
-agy plugin install https://github.com/Lama10-ai/lama10-plugin
+agy plugin install https://github.com/Lama10-ai/lama10-plugin/tree/main/antigravity
 ```
 
 Run `agy plugin list` to check that `lama10` and its skills are installed, then
-complete the Lama10 OAuth sign-in when the MCP server first connects. Validate a
-checkout with `agy plugin validate --strict .` before publishing. Listing in the
+complete the Lama10 OAuth sign-in when the MCP server first connects. The plugin
+lives in `antigravity/` so the other clients' files at the root (`GEMINI.md`,
+`mcp.json`, the portable `plugin.json`) stay out of it; `antigravity/skills` links
+to the shared `skills/` directory. Validate a checkout with
+`agy plugin validate --strict ./antigravity` before publishing. Listing in the
 Antigravity Marketplace goes through Google's partner review.
 See [Antigravity: Build plugins](https://antigravity.google/docs/build-plugins/).
 
@@ -228,7 +231,7 @@ Both MCP declarations must keep the same production URL. Codex and Cursor use
 `streamable-http`; the Claude manifest uses `http` for that transport.
 When publishing a change, keep the versions of all plugin manifests aligned
 (`plugin.json`, `.claude-plugin/plugin.json`, `gemini-extension.json` and
-`.antigravity-plugin/plugin.json`); the sync job bumps them together.
+`antigravity/plugin.json`); the sync job bumps them together.
 
 See [validation.md](validation.md) for the evidence collected and the remaining
 production checks. Installing a package or passing a manifest validator alone
