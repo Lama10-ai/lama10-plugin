@@ -2,8 +2,8 @@
 
 ![Lama10 logo](assets/logo.png)
 
-Create images and videos with Lama10 in Codex, Claude Code, Cursor, and
-VS Code with GitHub Copilot. Individual skills can also be imported into Manus.
+Create images and videos with Lama10 in Codex, Claude Code, Cursor,
+VS Code with GitHub Copilot, Gemini CLI, and Antigravity. Individual skills can also be imported into Manus.
 The hosted MCP endpoint is **https://mcp.lama10.ai/mcp**. Sign in with your
 Lama10 account through each client's OAuth flow.
 
@@ -16,6 +16,8 @@ The clients share the `skills/` directory, which contains the hand-written
 | Claude Code | `.claude-plugin/plugin.json`, with an HTTP MCP connection | `.claude-plugin/marketplace.json` |
 | Cursor | `.cursor-plugin/plugin.json`, with an HTTP MCP connection | Local plugin import |
 | VS Code / GitHub Copilot | Portable `plugin.json` and `mcp.json` | Install from repository URL |
+| Gemini CLI | `gemini-extension.json` and `GEMINI.md` | Gemini CLI extensions gallery (repository topic `gemini-cli-extension`) |
+| Antigravity | `.antigravity-plugin/plugin.json` and `mcp_config.json` | Install from repository URL; Antigravity Marketplace after partner review |
 | Manus | One folder containing `SKILL.md` and its references | Import the skill's GitHub folder URL |
 
 Cursor and Claude Code use their own manifests for the MCP connection and
@@ -106,6 +108,37 @@ not Visual Studio Marketplace extensions.
 
 See [VS Code's plugin installation guide](https://code.visualstudio.com/docs/agent-customization/agent-plugins).
 
+## Gemini CLI
+
+Install the extension from the repository and sign in:
+
+```sh
+gemini extensions install https://github.com/Lama10-ai/lama10-plugin
+```
+
+Start Gemini CLI, run `/mcp auth lama10`, and complete the Lama10 OAuth sign-in in
+the browser. Run `/extensions list` to check that `lama10` is enabled, then ask
+Lama10 to show your balance or available models. For a local checkout, use
+`gemini extensions link .` instead.
+
+The extensions gallery lists public repositories that have
+`gemini-extension.json` at their root, the `gemini-cli-extension` topic, and a
+tagged release. See [Gemini CLI extensions](https://geminicli.com/docs/extensions/).
+
+## Antigravity
+
+Install the plugin from the repository and sign in:
+
+```sh
+agy plugin install https://github.com/Lama10-ai/lama10-plugin
+```
+
+Run `agy plugin list` to check that `lama10` and its skills are installed, then
+complete the Lama10 OAuth sign-in when the MCP server first connects. Validate a
+checkout with `agy plugin validate --strict .` before publishing. Listing in the
+Antigravity Marketplace goes through Google's partner review.
+See [Antigravity: Build plugins](https://antigravity.google/docs/build-plugins/).
+
 ## Manus
 
 1. Open **Skills** in Manus, select **+ Add**, then **Import from GitHub**.
@@ -139,7 +172,7 @@ The snapshot contains published texts and publication metadata, excluding drafts
 authors, account data, and credentials. Source failures stop the job instead of
 turning a failure into an empty catalog. Only skills recorded in
 `skills/.published-workflows.json` are replaced or removed; hand-written skill
-collisions stop the sync. Changed content bumps the patch version in both plugin
+collisions stop the sync. Changed content bumps the patch version in all plugin
 manifests so clients can update their cached package. An unchanged snapshot creates
 no commit and does not change the package version.
 
@@ -193,7 +226,9 @@ Manifest validation alone does not establish that OAuth or generation works.
 
 Both MCP declarations must keep the same production URL. Codex and Cursor use
 `streamable-http`; the Claude manifest uses `http` for that transport.
-When publishing a change, keep the versions in both plugin manifests aligned.
+When publishing a change, keep the versions of all plugin manifests aligned
+(`plugin.json`, `.claude-plugin/plugin.json`, `gemini-extension.json` and
+`.antigravity-plugin/plugin.json`); the sync job bumps them together.
 
 See [validation.md](validation.md) for the evidence collected and the remaining
 production checks. Installing a package or passing a manifest validator alone

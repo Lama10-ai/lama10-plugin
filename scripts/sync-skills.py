@@ -98,11 +98,16 @@ def render_snapshot(snapshot):
     return output, {record["name"] for record in records}
 
 
+# Gemini CLI and Antigravity manifests carry the same release version when present.
+OPTIONAL_MANIFESTS = (Path("gemini-extension.json"), Path(".antigravity-plugin/plugin.json"))
+
+
 def next_manifests(root):
     paths = (Path("plugin.json"), Path(".claude-plugin/plugin.json"))
+    paths += tuple(path for path in OPTIONAL_MANIFESTS if (root / path).is_file())
     manifests = [json.loads((root / path).read_text()) for path in paths]
     version = manifests[0]["version"]
-    if manifests[1]["version"] != version or not re.fullmatch(r"\d+\.\d+\.\d+", version):
+    if any(manifest["version"] != version for manifest in manifests) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError("Plugin manifests must have matching release versions")
     major, minor, patch = map(int, version.split("."))
     for manifest in manifests:

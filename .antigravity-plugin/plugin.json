@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "lama10",
+  "displayName": "Lama10",
+  "version": "0.3.5",
+  "description": "Create AI images and videos with Lama10 from your agent: explore models, apply styles and templates, use your own references and browse your creations.",
+  "logo": "assets/logo-512.png",
+  "suggestedPrompts": [
+    "Show the image and video models available in Lama10.",
+    "Create a square image of a blue ceramic vase on a wooden table with Lama10.",
+    "Show my recent Lama10 creations."
+  ],
+  "author": {
+    "name": "Lama10",
+    "url": "https://lama10.ai"
+  },
+  "homepage": "https://lama10.ai",
+  "repository": "https://github.com/Lama10-ai/lama10-plugin",
+  "license": "MIT",
+  "keywords": [
+    "lama10",
+    "images",
+    "video",
+    "mcp"
+  ]
+}
